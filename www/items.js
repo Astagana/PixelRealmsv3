@@ -132,7 +132,27 @@ window.PR_ITEMS = [
     offset: [0, -4],               // naik sedikit ke bahu
     layer: 'back',                 // di belakang badan
     trail: 'none'                  // simetris, tidak perlu dicerminkan
-    }
+    },
+      {
+    id: 121,
+    name: 'Diamond Peacock Wing',
+    slot: 'wing',                  // sayap bawaan otomatis disembunyikan saat dipakai
+    price: 12000,
+    doubleJump: true,
+    sheet: 'assets/diamond_peacock_wing.png',
+    cols: 3, rows: 2, frames: 6,   // frame 0-1 = diam, 2-5 = jump / double jump (terbentang)
+    fps: 6,
+    states: {
+      idle: { f: [0, 1], fps: 2.5 },   // diam / jalan (statis)
+      jump: { f: [2, 3], fps: 7 },     // lompat biasa
+      dj:   { f: [4, 5], fps: 7 }      // double jump (kipas merak terbuka)
+    },
+    scale: 0.30,
+    anchor: [0.5, 0.669],
+    offset: [0, -3],
+    layer: 'back',
+    trail: 'none'
+      }
    
    
    

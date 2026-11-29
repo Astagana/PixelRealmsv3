@@ -254,6 +254,22 @@ window.PR_BLOCKS = [
       F(x, 0, 0, 1, 4, '#7d5128'); F(x, 15, 0, 1, 4, '#7d5128');
       F(x, 1, 4, 2, 2, '#7d5128'); F(x, 13, 4, 2, 2, '#7d5128');
     } },
+   { id: 72, name: 'Chest', hard: 4, price: 250, qty: 1, container: 'chest', slots: 20, color: '#8a5a2b',
+    // Chest: isi tersembunyi, aman dari auto clear, hanya owner dunia yang bisa membuka (pakai Wrench). Maks 20 jenis item.
+    art(x, F, sp, bevel, r) {
+      F(x, 1, 5, 14, 10, '#8a5a2b'); F(x, 2, 2, 12, 4, '#a5703c'); F(x, 3, 1, 10, 1, '#a5703c'); F(x, 2, 2, 12, 1, '#c8914f');
+      F(x, 1, 5, 14, 1, '#5e3b1d'); F(x, 1, 14, 14, 1, '#5e3b1d'); F(x, 1, 5, 1, 10, '#5e3b1d'); F(x, 14, 5, 1, 10, '#5e3b1d');
+      F(x, 4, 2, 2, 13, '#5c6672'); F(x, 10, 2, 2, 13, '#5c6672'); F(x, 4, 2, 1, 13, '#a3aebc'); F(x, 10, 2, 1, 13, '#a3aebc');
+      F(x, 6, 6, 4, 4, '#d9a62a'); F(x, 7, 7, 2, 2, '#5a3a0a'); F(x, 6, 6, 4, 1, '#f2c94c');
+    } },
+  { id: 73, name: 'Display Box', hard: 3, price: 180, qty: 1, container: 'display', slots: 5, color: '#b8d8e8',
+    // Display Box: isi terlihat di blok, aman dari auto clear, hanya owner dunia yang bisa mengambil. Maks 5 slot.
+    art(x, F, sp, bevel, r) {
+      F(x, 0, 0, 16, 16, '#8a5a2b'); F(x, 1, 1, 14, 14, '#a5703c');
+      F(x, 2, 2, 12, 12, '#2a3b4a'); F(x, 2, 2, 12, 1, '#12202c'); F(x, 2, 2, 1, 12, '#12202c');
+      F(x, 3, 3, 1, 4, 'rgba(255,255,255,.35)'); F(x, 4, 3, 3, 1, 'rgba(255,255,255,.35)');
+      F(x, 0, 0, 16, 1, '#c8914f'); F(x, 0, 15, 16, 1, '#5e3b1d'); F(x, 15, 0, 1, 16, '#6e4521');
+    } },
   { id: 58, name: 'Cloud', hard: 1, solid: false, price: 25, qty: 10, color: '#f4f9ff',
     art(x, F) {
       F(x, 3, 8, 11, 5, '#f4f9ff'); F(x, 5, 5, 6, 4, '#ffffff'); F(x, 9, 6, 4, 3, '#ffffff'); F(x, 2, 10, 2, 3, '#e3eefa'); F(x, 4, 12, 10, 1, '#cfe0f2');
@@ -287,6 +303,32 @@ window.PR_CROPS = [
     } }
 ];
 
+
+/* =====================================================================
+   MONSTER WORLD "HUTAN" (PR_NPCS) - hanya ada di world HUTAN.
+   World HUTAN hanya bisa dimiliki (dikunci) oleh moderator / developer, pemain biasa tidak bisa membangun di sana.
+   Tiap monster: hp (darah), dmg (kerusakan ke pemain; pemain punya 5 HP), speed, range (jarak serang),
+   aggro (jarak mulai mengejar), atkT (lama animasi serang), atkCd (jeda antar serangan), count (jumlah di map),
+   respawn [min,maks detik], gems [min, maks, peluang 0-1],
+   custom [[id item, peluang], ...]  <- item custom langka (peluang kecil, mis. 0.01 = 1%).
+   Pukulan pemain = 10 damage. fly:true = terbang & menembakkan bola api (fire = kecepatan bola api).
+   Sprite sheet: 13 frame sejajar (idle 3, walk 4, attack 4, die 2) menghadap kanan. cw/ch = ukuran 1 frame,
+   body = tinggi badan di frame idle (px), h = tinggi di dunia (dalam petak), w = lebar hitbox (petak).
+   ===================================================================== */
+window.PR_NPCS = [
+  { id: 'goblin', name: 'Goblin', sheet: 'assets/npc_goblin.png', cw: 110, ch: 76, body: 62, h: 1.5, w: .7,
+    hp: 30, dmg: 1, speed: 3.4, range: 1.0, aggro: 9, atkT: .5, atkCd: 1.1, count: 3, respawn: [8, 14],
+    gems: [2, 6, .85], custom: [[112, .015], [102, .015]] },
+  { id: 'skeleton', name: 'Skeleton', sheet: 'assets/npc_skeleton.png', cw: 70, ch: 87, body: 85, h: 2.0, w: .8,
+    hp: 55, dmg: 1, speed: 2.4, range: 1.4, aggro: 9, atkT: .6, atkCd: 1.3, count: 3, respawn: [10, 16],
+    gems: [4, 10, .85], custom: [[104, .012], [107, .012]] },
+  { id: 'imp', name: 'Imp', sheet: 'assets/npc_imp.png', cw: 120, ch: 59, body: 51, h: 1.3, w: .8, fly: true,
+    hp: 35, dmg: 1, speed: 3.2, range: 8, hover: 4.5, fire: 8, aggro: 12, atkT: .55, atkCd: 2.4, atkHit: 2, count: 2, respawn: [10, 16],
+    gems: [5, 12, .85], custom: [[122, .008], [100, .01]] },
+  { id: 'orc', name: 'Orc', sheet: 'assets/npc_orc.png', cw: 100, ch: 82, body: 76, h: 2.1, w: .95,
+    hp: 110, dmg: 2, speed: 2.0, range: 1.6, aggro: 9, atkT: .7, atkCd: 1.7, count: 2, respawn: [14, 22],
+    gems: [10, 24, .9], custom: [[120, .005], [121, .004], [109, .01]] }
+];
 
 /* SKIN: ganti tampilan blok/item bawaan dengan gambar sendiri (PNG latar transparan).
    id bawaan: 40 = Gold Lock, 41 = Diamond Lock, 43 = Pickaxe, 44 = Wing, 45 = Speed Boots, 31 = Pepper, dst. */

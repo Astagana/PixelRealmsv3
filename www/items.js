@@ -152,7 +152,27 @@ window.PR_ITEMS = [
     offset: [0, -3],
     layer: 'back',
     trail: 'none'
-      }
+      },
+       {
+    id: 122,
+    name: 'Demon Wing',
+    slot: 'wing',                  // sayap bawaan otomatis disembunyikan saat dipakai
+    price: 10000,
+    doubleJump: true,
+    sheet: 'assets/demon_wing.png',
+    cols: 3, rows: 1, frames: 3,   // 0 = diam (terlipat), 1 = lompat, 2 = double jump (terbentang)
+    fps: 6,
+    states: {
+      idle: { f: [0], fps: 1 },
+      jump: { f: [1], fps: 1 },
+      dj:   { f: [2], fps: 1 }
+    },
+    scale: 0.30,
+    anchor: [0.5, 0.5],
+    offset: [0, -3],
+    layer: 'back',
+    trail: 'none'
+       }
    
    
    

@@ -127,7 +127,7 @@ window.PR_ITEMS = [
       jump: { f: [2, 3], fps: 8 },     // lompat biasa
       dj:   { f: [4, 5], fps: 10 }     // setelah double jump
     },
-    scale: 0.14,
+    scale: 0.22,
     anchor: [0.5, 0.496],          // titik tengah sepasang sayap = menempel di punggung
     offset: [0, -4],               // naik sedikit ke bahu
     layer: 'back',                 // di belakang badan

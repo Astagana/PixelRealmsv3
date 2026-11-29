@@ -177,9 +177,9 @@ window.PR_ITEMS = [
     id: 130,
     name: 'Obsidian Sword',
     slot: 'hand',                  // slot hand = senjata. Satu senjata dipakai sekaligus
-    price: 4500,
+    price: 15000,
     weapon: true,                  // digambar & diayunkan oleh sistem senjata (game.js)
-    dmg: 25,                       // kerusakan ke monster (tangan kosong = 10; goblin 30 HP, skeleton 55, imp 35, orc 110)
+    dmg: 7,                       // kerusakan ke monster (tangan kosong = 10; goblin 30 HP, skeleton 55, imp 35, orc 110)
     slash: 'assets/obsidian_slash.png', slashCols: 5, slashCw: 310, slashCh: 200,   // efek tebasan
     sheet: 'assets/obsidian_sword.png',
     cols: 8, rows: 1, frames: 8,   // 8 frame idle (asap ungu bergerak)
@@ -194,10 +194,10 @@ window.PR_ITEMS = [
     id: 131,
     name: 'Drakenkroon Sword',
     slot: 'hand',
-    price: 9000,
+    price: 35000,
     weapon: true,
     style: 'drake',                // diam: melayang di samping | jalan: jadi skateboard | serang: terbang ke target
-    dmg: 38,
+    dmg: 8.9,
     sheet: 'assets/drake_idle.png', cols: 1, rows: 1, frames: 1, fps: 1,   // sprite diam (juga ikon inventory)
     board: 'assets/drake_board.png', boardCw: 199, boardCh: 89,            // 4 frame perubahan pedang -> skateboard
     fly: 'assets/drake_fly.png',                                           // pedang saat terbang menuju target
@@ -208,9 +208,9 @@ window.PR_ITEMS = [
     id: 132,
     name: 'The Leviathan Scythe',
     slot: 'hand',
-    price: 11000,
+    price: 25000,
     weapon: true,
-    dmg: 45,
+    dmg: 7.8,
     slash: 'assets/Leviathan_slash.png', slashCols: 5, slashCw: 136, slashCh: 74,   // efek tebasan hijau-gelap (5 frame)
     sheet: 'assets/Leviathan_scythe.png',
     cols: 4, rows: 1, frames: 4,   // 4 frame idle (aura hijau berdenyut)
@@ -225,10 +225,10 @@ window.PR_ITEMS = [
     id: 133,
     name: 'Belphegor Lizard',
     slot: 'hand',                  // slot hand (satu per slot, menggantikan senjata lain)
-    price: 15000,
+    price: 30000,
     weapon: true,
     style: 'mount',                // tunggangan: pemain menaiki kadal. Serangan 1-2 lidah (x1), 3-4 ekor (x1.4), 5-6 ludah (x2), lalu mengulang
-    dmg: 30,                       // damage dasar; dikali pengganda serangan di atas
+    dmg: 8,                       // damage dasar; dikali pengganda serangan di atas
     sheet: 'assets/belphegor_icon.png', cols: 1, rows: 1, frames: 1,   // hanya untuk ikon Shop / Backpack
     scale: 1, anchor: [0.5, 0.5], offset: [0, 0], layer: 'front', trail: 'none',
     mount: {

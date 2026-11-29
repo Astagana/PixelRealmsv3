@@ -206,13 +206,13 @@ window.PR_ITEMS = [
    },
     {
     id: 132,
-    name: 'The Mammon Scythe',
+    name: 'The Leviathan Scythe',
     slot: 'hand',
     price: 11000,
     weapon: true,
     dmg: 45,
-    slash: 'assets/mammon_slash.png', slashCols: 5, slashCw: 136, slashCh: 74,   // efek tebasan hijau-gelap (5 frame)
-    sheet: 'assets/mammon_scythe.png',
+    slash: 'assets/Leviathan_slash.png', slashCols: 5, slashCw: 136, slashCh: 74,   // efek tebasan hijau-gelap (5 frame)
+    sheet: 'assets/Leviathan_scythe.png',
     cols: 4, rows: 1, frames: 4,   // 4 frame idle (aura hijau berdenyut)
     fps: 6,
     scale: 0.5,

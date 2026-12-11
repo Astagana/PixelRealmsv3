@@ -433,7 +433,7 @@ window.PR_ITEMS = [
 
   /* SKIN NARUTO: mengganti seluruh tubuh karakter. Sheet 11 sel 100x100: idle, lari, lompat, pukul A, tendang A, pukul B, tendang B,
      kena hit 1, kena hit 2, tubuh bersinar, jubah Kyubi. Animasi, efek dan Kyubi (kill 200) ditangani di game.js (fungsi drawNaruto). */
-  ,{ id: 200, name: 'Naruto Skin', slot: 'skin', price: 25000, naruto: true, sheet: 'assets/naruto.png',
+  ,{ id: 404, name: 'Naruto Skin', slot: 'skin', price: 25000, naruto: true, sheet: 'assets/naruto.png',
      cols: 11, rows: 1, frames: 11, scale: 0.15 }
 
   /* CONTOH item tidak beranimasi (cukup 1 frame):

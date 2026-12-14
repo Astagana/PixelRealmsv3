@@ -19,9 +19,9 @@ jobs:
           java-version: 17
       - run: npm install
       - run: npx cap add android
-      - name: App icon from assets/icon-only.png
+      - name: App icon from assets/apk-icon.png
         run: npx -y @capacitor/assets@3 generate --android
-      - name: Landscape + sync
+      - name: Landscape
         run: |
           sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
           npx cap sync android
